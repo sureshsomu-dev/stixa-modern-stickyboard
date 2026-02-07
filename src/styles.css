@@ -1,0 +1,42 @@
+/* Stixa - Modern Sticky Notes - fonts first for @import order */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+:root {
+  --color-bg: hsl(220, 20%, 97%);
+  --color-bg-board: hsl(220, 25%, 93%);
+  --color-surface: hsl(0, 0%, 100%);
+  --color-text: hsl(220, 20%, 15%);
+  --color-text-muted: hsl(220, 10%, 45%);
+  --color-accent: hsl(265, 85%, 58%);
+  --color-accent-glow: hsla(265, 85%, 68%, 0.4);
+  --color-nav-bg: hsla(220, 25%, 98%, 0.92);
+  --color-nav-border: hsla(265, 30%, 80%, 0.4);
+  --color-shadow: hsla(265, 20%, 30%, 0.12);
+}
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
+  body {
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--color-bg);
+    color: var(--color-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.glass {
+  background: var(--color-nav-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--color-nav-border);
+}

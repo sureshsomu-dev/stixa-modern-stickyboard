@@ -1,0 +1,7 @@
+/* App-level styles - Stixa theme applied via styles.css */
+
+/* Ensure full-height layout chain: html -> body -> app-root -> flex container */
+app-root {
+  display: block;
+  height: 100%;
+}

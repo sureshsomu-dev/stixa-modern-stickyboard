@@ -1,0 +1,32 @@
+<div class="w-full h-full relative p-6 flex flex-col">
+  <app-floating-nav
+    [view]="view()"
+    (viewChange)="setView($event)"
+    (eraseAll)="onEraseAll()"
+  />
+  <app-countdown-badge [earliestExpiry]="earliestExpiry()" />
+
+  <app-board
+    class="flex-1 min-h-0"
+    [stickies]="stickies()"
+    [lastAddResult]="lastAddResult()"
+    (addSticky)="onAddSticky($event)"
+    (updateSticky)="onUpdateSticky($event)"
+    (deleteSticky)="onDeleteSticky($event)"
+    (dropSticky)="onDropSticky($event)"
+    (clearNewBadge)="onClearNewBadge()"
+  />
+
+  <app-about-modal
+    [isOpen]="view() === 'about'"
+    (close)="closeModals()"
+  />
+  <app-guide-modal
+    [isOpen]="view() === 'guide'"
+    (close)="closeModals()"
+  />
+  <app-settings-modal
+    [isOpen]="view() === 'settings'"
+    (close)="closeModals()"
+  />
+</div>
