@@ -1,1 +1,1 @@
-export type View = 'board' | 'settings' | 'about' | 'guide';
+export type View = 'board' | 'hanging' | 'settings' | 'about' | 'guide';

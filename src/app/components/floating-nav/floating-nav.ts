@@ -22,6 +22,17 @@ import { ThemeService } from '../../core/theme/theme.service';
         </button>
       </app-tooltip>
 
+      <app-tooltip label="Hanging stickies (Experimental)">
+        <button
+          type="button"
+          class="nav-btn w-10 h-10 rounded-xl flex items-center justify-center cursor-pointer transition-all duration-200 border border-transparent hover:scale-105 active:scale-95"
+          [class.nav-btn-active]="view() === 'hanging'"
+          (click)="viewChange.emit('hanging')"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="6" y2="6"/><line x1="3" x2="21" y1="14" y2="14"/><path d="M8 6v8l4-4 4 4V6"/></svg>
+        </button>
+      </app-tooltip>
+
       <div class="h-px my-1 mx-2 bg-black/[0.06] dark:bg-white/[0.06]"></div>
 
       <app-tooltip label="Erase all stickies">

@@ -9,6 +9,10 @@ export interface Sticky {
   rotation: number;
   createdAt: number;
   updatedAt: number;
+  /** Hanging view: which line (0 or 1) */
+  lineIndex?: number;
+  /** Hanging view: position along line (center, px) */
+  positionAlongLine?: number;
 }
 
 export interface BoardBounds {

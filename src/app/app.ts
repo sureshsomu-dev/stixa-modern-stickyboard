@@ -1,12 +1,15 @@
-import { Component, signal, inject } from '@angular/core';
+import { Component, signal, inject, OnInit, OnDestroy } from '@angular/core';
 import { StickiesService, AddStickyResult } from './core/stickies/stickies.service';
+import { HangingStickiesService } from './core/hanging-stickies/hanging-stickies.service';
 import { ThemeService } from './core/theme/theme.service';
 import { PreferencesService } from './core/preferences/preferences.service';
 import { View } from './models/view';
 import type { Sticky } from './models/sticky';
 import { BoardComponent } from './components/board/board';
+import { HangingBoardComponent } from './components/hanging-board/hanging-board';
 import { FloatingNavComponent } from './components/floating-nav/floating-nav';
 import { CountdownBadgeComponent } from './components/countdown-badge/countdown-badge';
+import { LogoComponent } from './components/logo/logo';
 import { AboutModalComponent } from './components/modals/about-modal';
 import { GuideModalComponent } from './components/modals/guide-modal';
 import { SettingsModalComponent } from './components/modals/settings-modal';
@@ -15,8 +18,10 @@ import { SettingsModalComponent } from './components/modals/settings-modal';
   selector: 'app-root',
   imports: [
     BoardComponent,
+    HangingBoardComponent,
     FloatingNavComponent,
     CountdownBadgeComponent,
+    LogoComponent,
     AboutModalComponent,
     GuideModalComponent,
     SettingsModalComponent,
@@ -24,8 +29,11 @@ import { SettingsModalComponent } from './components/modals/settings-modal';
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
-export class App {
+export class App implements OnInit, OnDestroy {
   private stickiesService = inject(StickiesService);
+  private timeInterval: ReturnType<typeof setInterval> | null = null;
+
+  protected currentTime = signal(this.formatTime(new Date()));
   private themeService = inject(ThemeService);
   private prefs = inject(PreferencesService); // ensure preferences are applied at startup
 
@@ -36,7 +44,7 @@ export class App {
 
   protected onAddSticky(event: { position?: { x: number; y: number } }): void {
     const result = this.stickiesService.addSticky(event.position);
-    this.lastAddResult.set(result);
+    this.lastAddResult.set(result ?? null);
   }
 
   protected onClearNewBadge(): void {
@@ -64,12 +72,28 @@ export class App {
     this.stickiesService.dropSticky(event.id, event.x, event.y, event.width, event.height);
   }
 
+  private hangingService = inject(HangingStickiesService);
+
   protected onEraseAll(): void {
     this.stickiesService.eraseAll();
   }
 
   protected setView(v: View): void {
     this.view.set(v);
+  }
+
+  ngOnInit(): void {
+    this.timeInterval = setInterval(() => {
+      this.currentTime.set(this.formatTime(new Date()));
+    }, 1000);
+  }
+
+  ngOnDestroy(): void {
+    if (this.timeInterval) clearInterval(this.timeInterval);
+  }
+
+  private formatTime(d: Date): string {
+    return d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit', second: '2-digit' });
   }
 
   protected closeModals(): void {

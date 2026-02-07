@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { Sticky } from '../../models/sticky';
 import { StickyNoteComponent } from '../sticky-note/sticky-note';
-import { AddStickyResult } from '../../core/stickies/stickies.service';
+import { StickiesService, AddStickyResult } from '../../core/stickies/stickies.service';
 import { PreferencesService } from '../../core/preferences/preferences.service';
 
 @Component({
@@ -19,7 +19,7 @@ import { PreferencesService } from '../../core/preferences/preferences.service';
   template: `
     <div
       #boardRef
-      class="board-container relative flex-1 min-h-0 rounded-2xl overflow-hidden cursor-default select-none border-2 border-black/5 dark:border-white/10 bg-[var(--color-bg-board)] board-shadow"
+      class="board-container relative w-full min-h-full rounded-2xl overflow-hidden cursor-default select-none border-2 border-black/5 dark:border-white/10 bg-[var(--color-bg-board)] board-shadow"
       (dblclick)="onBoardDoubleClick($event)"
     >
       <!-- Canvas background patterns -->
@@ -46,7 +46,8 @@ import { PreferencesService } from '../../core/preferences/preferences.service';
 
       <button
         type="button"
-        class="add-sticky-btn absolute bottom-8 right-8 w-14 h-14 rounded-full border-0 cursor-pointer flex items-center justify-center z-10 add-btn hover:scale-110 active:scale-95 transition-transform duration-200"
+        class="add-sticky-btn absolute bottom-8 right-8 w-14 h-14 rounded-full border-0 flex items-center justify-center z-10 add-btn hover:scale-110 active:scale-95 transition-transform duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+        [disabled]="!stickiesService.canAddSticky()"
         (click)="onAddStickyClick()"
       >
         <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
@@ -73,9 +74,7 @@ import { PreferencesService } from '../../core/preferences/preferences.service';
   styles: [
     `
       :host {
-        display: flex;
-        flex: 1;
-        min-height: 0;
+        display: block;
       }
       .board-shadow {
         box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08),
@@ -145,6 +144,7 @@ import { PreferencesService } from '../../core/preferences/preferences.service';
 })
 export class BoardComponent {
   protected prefs = inject(PreferencesService);
+  protected stickiesService = inject(StickiesService);
   stickies = input.required<Sticky[]>();
   lastAddResult = input<AddStickyResult | null>(null);
   addSticky = output<{ position?: { x: number; y: number } }>();
@@ -160,6 +160,7 @@ export class BoardComponent {
     const target = e.target as HTMLElement;
     if (target.closest('.sticky-note') || target.closest('.add-sticky-btn'))
       return;
+    if (!this.stickiesService.canAddSticky()) return;
     const boardRect = this.boardRef()?.nativeElement?.getBoundingClientRect();
     const x = boardRect ? e.clientX - boardRect.left - 110 : e.clientX - 110;
     const y = boardRect ? e.clientY - boardRect.top - 40 : e.clientY - 40;

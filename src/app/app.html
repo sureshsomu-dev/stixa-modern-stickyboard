@@ -1,13 +1,23 @@
-<div class="w-full h-full relative p-6 flex flex-col">
+<div class="w-full h-full relative flex flex-col">
+  <!-- Top bar: logo + time -->
+  <header class="top-bar flex-shrink-0 px-6 py-3 flex items-center justify-between border-b border-black/5 dark:border-white/10">
+    <app-logo />
+    <span class="text-sm text-black/60 dark:text-white/60 tabular-nums">{{ currentTime() }}</span>
+  </header>
+
+  <div class="flex-1 min-h-0 flex flex-col pt-4 pl-[88px] pr-6 pb-6 overflow-y-auto overflow-x-hidden">
   <app-floating-nav
     [view]="view()"
     (viewChange)="setView($event)"
     (eraseAll)="onEraseAll()"
   />
+  @if (view() === 'board') {
   <app-countdown-badge [earliestExpiry]="earliestExpiry()" />
+  }
 
+  @if (view() === 'board') {
   <app-board
-    class="flex-1 min-h-0"
+    class="min-h-[150vh] shrink-0"
     [stickies]="stickies()"
     [lastAddResult]="lastAddResult()"
     (addSticky)="onAddSticky($event)"
@@ -16,6 +26,10 @@
     (dropSticky)="onDropSticky($event)"
     (clearNewBadge)="onClearNewBadge()"
   />
+  }
+  @if (view() === 'hanging') {
+  <app-hanging-board class="flex-1 min-h-[calc(100vh-8rem)]" />
+  }
 
   <app-about-modal
     [isOpen]="view() === 'about'"
@@ -29,4 +43,5 @@
     [isOpen]="view() === 'settings'"
     (close)="closeModals()"
   />
+  </div>
 </div>
